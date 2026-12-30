@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ray Y. Ding — Digital humanities &amp; visual culture</title>
+<meta name="description" content="Ray Y. Ding, DPhil researcher at the Oxford Internet Institute. Research on museums, artificial intelligence and visual culture.">
+<style>
+:root{
+ --paper:#fff;--ink:#23100c;--muted:#683a27;--copper:#904222;
+ --dark:#24110d;--text:#fff6eb;--gold:#f4ae78;--line:#ffdebe50;
+ --display:Didot,"Bodoni 72",Baskerville,"Times New Roman",serif;
+ --gutter:clamp(24px,4vw,96px)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--dark);color:var(--text);font:300 18px/1.55 "Helvetica Neue",Arial,sans-serif}
+::selection{background:#efbb95;color:#28150e}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover,details[open] summary{color:var(--gold)}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.hero{display:grid;grid-template-columns:46% 54%;align-items:center;background:var(--paper);color:var(--ink)}
+.identity{padding:0 0 0 var(--gutter);position:relative;z-index:1}
+h1,h2,h3,summary,.monogram{font:400 1em/1.1 var(--display);margin:0;letter-spacing:-.04em}
+h1{font-size:8.8vw;line-height:1.09;letter-spacing:-.058em;white-space:nowrap}
+.statement{font-size:clamp(20px,3vw,64px);letter-spacing:-.035em;line-height:1.2;margin:1.1em 0;color:#34201b}
+.affiliation{font:clamp(12px,1.45vw,30px)/1.5 Menlo,monospace;color:var(--copper);margin:0}
+figure{margin:0;min-width:0}
+figcaption{text-align:right;padding:.85em 2vw 1.6em 0;font:italic clamp(12px,1.07vw,20px)/1.38 Baskerville,Georgia,serif;color:#482b23}
+figcaption a:hover{color:var(--copper);text-decoration:underline}
+.cover{position:relative;isolation:isolate;aspect-ratio:1.035;overflow:hidden;--x:49%;--y:48%;--r:clamp(90px,11.8vw,280px);touch-action:pan-y pinch-zoom}
+.cover:focus-visible{outline-offset:-3px}
+.cover.ready{cursor:none}
+.cover canvas,.cover:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#print{mask-image:linear-gradient(to right,transparent,#000 13%)}
+#source{display:none}
+#colour,.cover:after{opacity:0;transition:opacity .28s}
+#colour{--spot:radial-gradient(circle var(--r) at var(--x) var(--y),black 0%,black 55%,rgba(0,0,0,.86) 66%,transparent 100%);-webkit-mask-image:var(--spot);mask-image:var(--spot)}
+.cover:after{content:'';background:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 40%,#fffcdf38 77%,transparent 110%)}
+#cursor{display:none;position:absolute;left:var(--x);top:var(--y);width:clamp(22px,2vw,36px);transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 0 3px white);z-index:2}
+.ready.lit #colour,.ready.lit:after{opacity:1;transition-duration:.1s}
+.ready.lit #cursor{display:block}
+main{padding:0 var(--gutter);background:radial-gradient(ellipse at 36% 0%,#3a1d15 0,transparent 52%),var(--dark)}
+header,nav,footer,summary{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:1.5vw 0}
+.monogram{font-size:clamp(27px,3vw,65px)}
+nav{gap:3.5vw}
+header nav a{position:relative;font:400 clamp(18px,1.95vw,38px)/1.4 Baskerville,Georgia,serif}
+header a[aria-current]{color:var(--gold)}
+header a[aria-current]:after{content:'';position:absolute;bottom:-5px;left:0;right:0;height:2px;background:currentColor}
+section{display:grid;grid-template-columns:34% 66%;border-bottom:1px solid var(--line);padding:4vw 0 5vw;scroll-margin-top:18px}
+section>div{min-width:0}
+h2{font-size:clamp(42px,4.5vw,100px);line-height:1}
+h3,summary{font-size:clamp(26px,2.45vw,56px);letter-spacing:-.025em}
+p{max-width:64ch;margin:1em 0}
+section p,article,.record{font-size:clamp(17px,1.38vw,28px)}
+.intro{font-size:clamp(23px,2.15vw,48px);line-height:1.3;letter-spacing:-.02em;margin-top:0}
+summary{cursor:pointer;list-style:none;gap:20px;padding:24px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--gold);font:26px Arial}
+details[open] summary:after{content:'−'}
+details+details,article+article{border-top:1px solid var(--line)}
+details:first-child summary{padding-top:4px}
+details p{margin:10px 0 26px}
+article{padding:25px 0}
+article:first-child{padding-top:0}
+article h3{margin:.4em 0}
+small{font:clamp(12px,.95vw,19px)/1.5 Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+small,.link,h2 i{color:var(--gold)}
+.link{border-bottom:1px solid}
+.record{display:grid;grid-template-columns:7em 1fr;gap:14px;margin:0 0 22px}
+.record small{padding-top:4px;letter-spacing:0}
+.record span{display:block;color:#dfcbbc;font-size:.9em}
+footer{padding:28px 0 40px;font-size:14px;gap:14px;flex-wrap:wrap}
+footer nav{gap:6px}
+footer nav a{display:grid;place-items:center;width:42px;height:42px}
+footer nav svg{width:21px;height:21px;fill:currentColor}
+@media(max-width:740px){
+ .hero{display:block}
+ .identity{padding:11vw var(--gutter) 6vw}
+ h1{font-size:16.7vw}
+ .statement{font-size:clamp(17px,5.7vw,32px)}
+ .affiliation{font-size:clamp(11px,2.85vw,16px)}
+ .cover{--r:22vw;aspect-ratio:1}
+ #print{mask-image:linear-gradient(transparent,#000 8%)}
+ figcaption{padding-right:var(--gutter)}
+ header{padding:18px 0}
+ header nav a{font-size:clamp(15px,4vw,21px)}
+ section{display:block;padding:44px 0}
+ h2{margin-bottom:24px}
+ h2 br{display:none}
+ .record{grid-template-columns:88px 1fr}
+ .record small{font-size:10px}
+ footer{font-size:12px}
+ footer nav{gap:0}
+}
+@media(max-width:400px){:root{--gutter:16px}footer nav{order:3;width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover #colour,.cover:after{transition:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body id="top">
+<div class="hero">
+<div class="identity">
+<h1>Ray Y. Ding</h1>
+<p class="statement">I study how museums, social<br> media and artificial intelligence<br> shape the way we look at art.</p>
+<p class="affiliation">DPhil Researcher, Oxford Internet Institute<br>University of Oxford</p>
+</div>
+<figure>
+<div class="cover lit" tabindex="0" role="img" aria-label="René Magritte, Not to Be Reproduced, 1937. A man's reflection shows his back. Move the pointer or use the arrow keys to reveal a graphic interpretation through the words.">
+<canvas id="print"></canvas>
+<canvas id="colour"></canvas>
+<svg id="cursor" viewBox="0 0 36 24" aria-hidden="true">
+<path d="M1 12Q18 -8 35 12Q18 32 1 12Z" fill="white" stroke="#111" stroke-width="2"/>
+<circle cx="18" cy="12" r="7" fill="#111"/><circle cx="20" cy="9" r="2" fill="white"/>
+</svg>
+
+</div>
+<figcaption><a href="https://www.boijmans.nl/en/collection/artworks/4232/la-reproduction-interdit" target="_blank" rel="noopener noreferrer">After René Magritte, <cite>Not to Be Reproduced</cite>, 1937<br>Museum Boijmans Van Beuningen, Rotterdam</a></figcaption>
+</figure>
+</div>
+<main>
+<header><a href="#top" class="monogram" aria-label="Ray Y. Ding, back to top">RD.</a><nav aria-label="Sections"><a href="#about" aria-current="location">About</a><a href="#research">Research</a><a href="#writing">Writing</a><a href="#cv">CV</a></nav></header>
+<section id="about">
+<h2>About</h2>
+<div>
+<p class="intro">I’m a DPhil researcher at the Oxford Internet Institute, University of Oxford. My work explores AI, digital culture and the cultural industries.</p>
+<p>At Cambridge, I explored the Louvre through thousands of visitors’ photographs. Today I’m interested in what happens when museums invite AI into the work of interpreting a collection. Who gets to decide what an object means?</p>
+<p>My doctoral research is supervised by Dr Kathryn Eccles.</p>
+<a class="link" href="#cv">Education ↓</a></div>
+</section>
+<section id="research"><h2>Research</h2><div>
+<details open><summary>Reframing the tourist gaze</summary><small>Cambridge · MPhil dissertation · 2025</small>
+<p>How often does the Mona Lisa appear on Instagram? The answer depends on whether you count posts or individual photographs. A visitor might include the painting in a carousel alongside nine other images.</p>
+<p>I studied over 69,000 images from more than 13,000 Instagram posts about the Louvre. Using a YOLOv11 model trained with over 2,600 annotations, I examined what visitors photographed and how they placed themselves in the frame.</p></details>
+<details><summary>Recognising AI in a game of Werewolf</summary><small>Renmin University of China · 2024–25</small>
+<p>When everyone has a reason to bluff, how do players decide whether they’re talking to a person or a language model? I led a social deduction study with more than 30 participants and analysed over 2,000 behavioural records to explore which cues players relied on.</p></details>
+<details><summary>What makes a robot a person?</summary><small>Language and technology · 2026</small>
+<p>A robotic arm on an assembly line has no face, yet its name in Chinese ends in 人, the character for a person. My essay explores how that choice of word carries a human image into the way we describe machines.</p>
+<p><a class="link" href="https://doi.org/10.1007/s00146-026-03006-9">Read the essay in <i>AI &amp; Society</i> ↗</a></p></details>
+</div></section>
+<section id="writing"><h2>Writing <i>&amp;</i><br> talks</h2><div>
+<article><small>AI &amp; Society · 41 · 8591–8592 · 2026</small>
+<h3><a href="https://doi.org/10.1007/s00146-026-03006-9">Not all robots are human, but Chinese names them so ↗</a></h3>
+<p>The Chinese word for robot, <span lang="zh">机器人</span> (<em>jīqìrén</em>), ends with the character for “person”. What happens when we give that name to an industrial arm?</p></article>
+<article><small>Manuscript under review · Journal of Cultural Analytics</small>
+<h3>Reframing the Tourist Gaze: How Instagram Reconstructs the Visual Imaginary of the Louvre</h3>Y. Ding &amp; H. Aktas</article>
+<details><summary>Conference presentations</summary>
+<div class="record"><small>DH 2026</small><div>Digital Humanities Across Borders: A Quantitative Comparison of Research Themes in the UK and China<span>Short paper</span></div></div>
+<div class="record"><small>CDH 2025</small><div>Human–AI Interaction in Gamified Social Deduction<span>Oral presentation on identity and human perception of language models in Werewolf</span></div></div>
+<div class="record"><small>Under review</small><div>Mapping Nonverbal Communication and Collective Creativity in Jazz Improvisation<span>Short paper submitted to DH2027, Galway</span></div></div>
+</details></div></section>
+<section id="cv"><h2>Selected <i>CV</i></h2><div>
+<details open><summary>Education</summary>
+<div class="record"><small>2026–present</small><div>University of Oxford<span>DPhil in Information, Communication and the Social Sciences · Oxford Internet Institute</span></div></div>
+<div class="record"><small>2024–25</small><div>University of Cambridge<span>MPhil in Digital Humanities · Distinction · Supervised by Dr Stefanie Ullmann</span></div></div>
+<div class="record"><small>2020–24</small><div>Nankai University<span>BA in Translation Studies · Minor in Network and New Media</span></div></div></details>
+</div></section>
+<footer><span>© Ray Y. Ding 2026</span>
+<nav aria-label="Profiles">
+<a href="https://www.linkedin.com/in/ray-ding0421/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2M8 19H5V9.5h3ZM6.5 8a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5M19 19h-3v-4.7c0-2.8-3.5-2.8-3.5 0V19h-3V9.5h2.9v1.3c1.4-2.5 6.6-2.4 6.6 3Z" fill-rule="evenodd"/></svg></a>
+<a href="https://scholar.google.com/citations?hl=en&amp;user=xoxgYXQAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 9.5 12 0l12 9.5-4.8 4a7.8 7.8 0 0 0-14.4 0Z"/><circle cx="12" cy="17" r="6.8"/></svg></a>
+</nav>
+<a href="#top">Back to top ↑</a></footer></main>
+<script>
+// Image and type use the same 400 × 500 reference coordinates.
+// The paths follow the silhouettes in the selected reproduction.
+const stage=document.querySelector('.cover'), printLayer=document.querySelector('#print'),
+      colour=document.querySelector('#colour')
+
+const regions=[
+ ['HAIR','M94 179 Q84 159 102 135 Q118 106 171 126 Q198 140 182 183 L163 230 121 217Z'],
+ ['SKIN','M92 177 L180 172 164 235 113 234 110 213Z'],
+ ['COLLAR','M110 228 L165 229 167 242 109 242Z'],
+ ['SUIT','M5 500 L3 415 10 326 23 281 48 269 95 252 114 234 Q153 224 166 236 L197 262 249 278 267 408 266 500Z'],
+ ['HAIR','M201 186 Q187 141 230 133 Q280 130 277 180 L256 224 220 211Z'],
+ ['SKIN','M199 183 L269 185 257 225 215 225 212 204Z'],
+ ['COLLAR','M214 221 L256 222 261 235 211 232Z'],
+ ['REFLECTION','M163 255 L198 242 218 227 Q252 219 271 241 L323 261 Q336 284 337 369 L261 361 230 320Z'],
+ ['BOOK','M287 427 L312 404 390 418 372 458 288 439Z'],
+ ['BOOK','M320 390 L324 378 386 379 400 397Z'],
+ ['FRAME','M15 0 H49 L42 371 7 377Z'],
+ ['FRAME','M255 381 L400 398 V425 L257 407Z'],
+ ['SHELF','M0 372 L252 359 400 375 V500 H0Z']
+].map(([word,path])=>[word,new Path2D(path)])
+const hit=document.createElement('canvas').getContext('2d')
+hit.canvas.width=400;hit.canvas.height=500
+function label(x,y){
+ if(x<0||y<0)return 'WALL'
+ if(x>400)return y<398?'MIRROR':y<425?'FRAME':'SHELF'
+ for(const [word,shape] of regions)if(hit.isPointInPath(shape,x,y))return word
+ return x<18?'WALL':'MIRROR'
+}
+function compose(){
+ const w=stage.clientWidth,h=stage.clientHeight,d=Math.min(devicePixelRatio||1,2)
+ if(!w||!h)return
+ for(const c of [printLayer,colour]){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ const ctx=colour.getContext('2d',{willReadFrequently:true}),ink=printLayer.getContext('2d')
+ ctx.scale(d,d);ink.scale(d,d)
+ // Align the right edge and crop empty space above the mirror.
+ const s=w/400,left=0,top=(h-500*s)*.74
+ ctx.save()
+ ctx.translate(left,top)
+ ctx.scale(s,s)
+ const tones={WALL:'#efe7da',MIRROR:'#c8aa95',FRAME:'#986239',HAIR:'#211311',SKIN:'#daa47b',COLLAR:'#fff9f1',SUIT:'#221b1b',REFLECTION:'#382420',BOOK:'#cfba96',SHELF:'#ecdcca'}
+ ctx.fillStyle=tones.MIRROR
+ ctx.fillRect(0,0,400,500)
+ for(const [word,shape] of [...regions].reverse()){
+  const gradient=ctx.createLinearGradient(0,100,300,450)
+  gradient.addColorStop(0,tones[word])
+  gradient.addColorStop(1,({HAIR:'#100d10',SUIT:'#120e10',REFLECTION:'#201616',FRAME:'#cc965f',SHELF:'#c4a98c'})[word]||tones[word])
+  ctx.fillStyle=gradient
+  ctx.fill(shape)
+  ctx.strokeStyle='#442416'
+  ctx.lineWidth=.65
+  ctx.stroke(shape)
+ }
+ ctx.restore()
+ const pixels=ctx.getImageData(0,0,colour.width,colour.height).data
+ const size=Math.max(6.5,Math.min(17,5.45*s)),cell=size*.603,line=size*1.01
+ ink.textBaseline='middle'
+ for(let row=0;row*line<h+line;row++){
+  const cy=row*line+line/2
+  let prev='',index=0
+  for(let col=0;col*cell<w;col++){
+   const cx=(col+.5)*cell, u=(cx-left)/s,v=(cy-top)/s
+   const word=label(u,Math.min(499,v))
+   if(word!==prev){index=0;prev=word}
+   const glyph=(word+' ')[index++%(word.length+1)]
+   if(glyph===' ')continue
+   const k=4*(Math.min(colour.height-1,Math.floor(cy*d))*colour.width+Math.min(colour.width-1,Math.floor(cx*d)))
+   const dark=1-(pixels[k]*.3+pixels[k+1]*.59+pixels[k+2]*.11)/255
+   const tone=word==='WALL'?.055:word==='MIRROR'?.04+.47*dark**2:Math.min(1,.09+1.06*dark**1.65)
+   ink.font=(tone>.69?'bold ':'')+size+'px Menlo,"Courier New",monospace'
+   ink.fillStyle='rgba(28,18,16,'+tone+')'
+   ink.fillText(glyph,col*cell,cy)
+  }
+ }
+ stage.classList.add('ready')
+}
+let point=null,pending=false,initial=true
+function aim(){
+ pending=false
+ if(initial)return
+ const b=stage.getBoundingClientRect()
+ if(!point||point.y>=b.bottom||point.y<b.top||point.x<b.left||point.x>=b.right){
+  stage.classList.remove('lit');return
+ }
+ stage.style.setProperty('--x',(point.x-b.left)+'px')
+ stage.style.setProperty('--y',(point.y-b.top)+'px')
+ stage.classList.add('lit')
+}
+function queue(){if(!pending){pending=true;requestAnimationFrame(aim)}}
+function follow(e){initial=false;point={x:e.clientX,y:e.clientY};queue()}
+function clearLight(){initial=false;point=null;queue()}
+stage.addEventListener('pointermove',follow)
+stage.addEventListener('pointerenter',follow)
+stage.addEventListener('pointerdown',follow)
+stage.addEventListener('pointerleave',clearLight)
+stage.addEventListener('pointercancel',clearLight)
+stage.addEventListener('pointerup',e=>{if(e.pointerType==='touch')clearLight()})
+window.addEventListener('blur',clearLight)
+window.addEventListener('scroll',queue,{passive:true})
+stage.addEventListener('keydown',e=>{
+ if(e.key==='Escape')return clearLight()
+ const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+ if(!dir)return
+ e.preventDefault()
+ const b=stage.getBoundingClientRect()
+ initial=false
+ if(!point)point={x:b.left+b.width/2,y:b.top+b.height/2}
+ point.x=Math.max(b.left,Math.min(b.right-1,point.x+dir[0]*32))
+ point.y=Math.max(b.top,Math.min(b.bottom-1,point.y+dir[1]*32))
+ queue()
+})
+function start(){
+ compose()
+ let last=stage.clientWidth+'x'+stage.clientHeight
+ new ResizeObserver(()=>{
+  const current=stage.clientWidth+'x'+stage.clientHeight
+  if(current!==last){last=current;compose();queue()}
+ }).observe(stage)
+}
+const links=[...document.querySelectorAll('header nav a')]
+const sections=links.map(link=>document.querySelector(link.hash))
+function highlight(){
+ let active=0
+ sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<innerHeight*.4)active=i})
+ if(scrollY>0 && innerHeight+scrollY>=document.documentElement.scrollHeight-2)active=links.length-1
+ links.forEach((link,i)=>{
+  if(i===active)link.setAttribute('aria-current','location')
+  else link.removeAttribute('aria-current')
+ })
+}
+window.addEventListener('scroll',highlight,{passive:true})
+window.addEventListener('resize',highlight)
+highlight()
+start()
+</script>
+</body></html>
